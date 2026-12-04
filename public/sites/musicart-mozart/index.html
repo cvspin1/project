@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSIC'ART BY MOZART — Musique, Piano, Batterie & Poterie à Casablanca</title>
+  <meta name="description" content="Studio artistique à Avenue Tantan Casablanca : cours de piano, guitare, batterie, chant et atelier poterie pour petits et grands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFDF5;
+      --surface: #FFFFFF;
+      --ink: #111317;
+      --muted: #4B5563;
+      --yellow: #FACC15;
+      --sky: #0EA5E9;
+      --line: rgba(17, 19, 23, 0.11);
+      --pop: cubic-bezier(0.25, 1.35, 0.5, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+    html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: 'Cairo', sans-serif; }
+    h1, h2, h3, .syne { font-family: 'Syne', sans-serif; letter-spacing: -0.025em; text-wrap: balance; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 60; background: rgba(255, 253, 245, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; white-space: nowrap; flex-shrink: 0; }
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 0.9rem; font-weight: 700; color: var(--muted); white-space: nowrap; transition: color 0.18s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 22px;
+      border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: 2px solid var(--ink); cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.2s var(--pop), box-shadow 0.2s ease;
+    }
+    .btn-primary { background: var(--yellow); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn-sky { background: var(--sky); color: #FFFFFF; border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-sky:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+    .header-cta { display: none; }
+    .mobile-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 2px solid var(--ink); border-radius: 10px; background: var(--yellow); cursor: pointer; }
+    .mobile-drawer { display: none; flex-direction: column; gap: 8px; padding: 14px 24px 20px; background: #FFFFFF; border-top: 2px solid var(--ink); }
+    .mobile-drawer.open { display: flex; }
+    @media (min-width: 900px) { .nav-links { display: flex; } .header-cta { display: inline-flex; } .mobile-btn { display: none; } }
+
+    /* Hero + Playable Mini Piano & Equalizer */
+    .hero { padding: 38px 0 68px; background: radial-gradient(50% 55% at 80% 18%, rgba(250,204,21,0.28), transparent 68%); }
+    .hero-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+    .loc-txt { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    .lang-bar { display: inline-flex; gap: 4px; }
+    .lang-btn { border: 1.5px solid var(--ink); background: #FFFFFF; padding: 5px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: var(--yellow); }
+
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 38px; align-items: center; }
+    @media (min-width: 940px) { .hero-split { grid-template-columns: 1.05fr 0.95fr; gap: 44px; } }
+    .hero-title { font-size: clamp(2.2rem, 4.3vw, 3.6rem); line-height: 1.04; margin-bottom: 16px; }
+    .hero-sub { font-size: 1.04rem; color: var(--muted); margin-bottom: 24px; max-width: 52ch; }
+
+    /* Interactive Mini Synth Piano */
+    .piano-dock {
+      margin-top: 26px; background: #FFFFFF; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 14px 16px; box-shadow: 5px 5px 0 var(--ink); max-width: 440px;
+    }
+    .piano-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 0.82rem; font-weight: 700; }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+    .eq-bar { width: 4px; background: var(--sky); border-radius: 2px; height: 6px; transition: height 0.15s ease; }
+    .eq-bars.playing .eq-bar { animation: eqJump 0.5s ease-in-out infinite alternate; }
+    .eq-bar:nth-child(2) { animation-delay: 0.1s; background: var(--yellow); }
+    .eq-bar:nth-child(3) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; background: var(--yellow); }
+    @keyframes eqJump { from { height: 4px; } to { height: 18px; } }
+
+    .piano-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .pkey {
+      height: 54px; border: 1.5px solid var(--ink); border-radius: 6px; background: #FFFDF5;
+      font-weight: 800; font-size: 0.72rem; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+    .pkey:active, .pkey.hit { background: var(--yellow); transform: translateY(2px); }
+
+    .studio-frame {
+      background: #FFFFFF; border: 2px solid var(--ink); border-radius: 18px; padding: 10px;
+      box-shadow: 8px 8px 0 var(--yellow);
+    }
+    .studio-frame img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; display: block; }
+
+    /* Modules Grid */
+    .section { padding: 66px 0; border-top: 1px solid var(--line); }
+    .sec-title { font-size: clamp(1.75rem, 3vw, 2.4rem); margin-bottom: 28px; }
+    .mod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .mod-card {
+      background: #FFFFFF; border: 2px solid var(--ink); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform 0.25s var(--pop), box-shadow 0.25s ease;
+    }
+    .mod-card:hover { transform: translate(-3px, -4px); box-shadow: 6px 6px 0 var(--sky); }
+    .mod-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border-bottom: 2px solid var(--ink); }
+    .mod-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .mod-meta { font-size: 0.78rem; font-weight: 700; color: var(--sky); }
+    .mod-title { font-size: 1.2rem; }
+    .mod-desc { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .mod-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); }
+
+    /* Booking */
+    .book-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .book-grid { grid-template-columns: 1.2fr 0.8fr; align-items: start; } }
+    .panel { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 700; }
+    .field input, .field select { min-height: 44px; padding: 10px 12px; border-radius: 9px; border: 1.5px solid var(--ink); background: var(--bg); }
+    .field input.invalid { border-color: #DC2626; }
+    .q-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.92rem; color: var(--muted); }
+    .q-total { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 800; font-size: 1.25rem; margin-bottom: 16px; }
+    .form-error { display: none; color: #DC2626; font-size: 0.85rem; margin-bottom: 10px; font-weight: 700; }
+    .form-error.visible { display: block; }
+    #wa-ready-box { display: none; margin-top: 14px; padding: 12px; border-radius: 10px; background: #ECFDF5; border: 1.5px solid #16A34A; font-size: 0.85rem; }
+    #wa-ready-box.visible { display: block; }
+    #wa-ready-link { display: inline-block; margin-top: 4px; color: #15803D; font-weight: 800; text-decoration: underline; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 28px 0 38px; font-size: 0.85rem; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .wa-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 55; width: 50px; height: 50px; border-radius: 14px;
+      background: #22C55E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform 0.2s var(--pop);
+    }
+    .wa-fab:hover { transform: translate(-2px, -2px); }
+    html[dir="rtl"] .wa-fab { right: auto; left: 18px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s var(--pop); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">MUSIC'ART</a>
+      <nav class="nav-links">
+        <a href="#modules" data-i18n="navMod">Modules</a>
+        <a href="#booking" data-i18n="navBook">Inscription</a>
+        <a href="#contact" data-i18n="navStudio">Studio</a>
+        <a href="https://www.instagram.com/musicartstudio.bymozart/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="#booking" class="btn btn-primary header-cta" data-i18n="ctaBook">Cours d’essai</a>
+        <button type="button" class="mobile-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#modules" data-i18n="navMod">Modules</a>
+      <a href="#booking" data-i18n="navBook">Inscription</a>
+      <a href="#contact" data-i18n="navStudio">Studio</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-toolbar">
+          <div class="loc-txt" data-i18n="city">Avenue Tantan, Résidence Anouar 9 RDC · Casablanca</div>
+          <div class="lang-bar">
+            <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+
+        <div class="hero-split">
+          <div class="reveal">
+            <h1 class="hero-title" data-i18n="heroTitle">Trouve ta voix, réveille l’artiste en toi</h1>
+            <p class="hero-sub" data-i18n="heroSub">Le studio artistique qui rassemble petits et grands autour du piano, de la guitare, de la batterie et des ateliers poterie à Casablanca.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="#booking" class="btn btn-primary" data-i18n="ctaBook">Prendre rendez-vous</a>
+              <a href="#modules" class="btn btn-sky" data-i18n="ctaExplore">Les Modules</a>
+            </div>
+
+            <div class="piano-dock">
+              <div class="piano-top">
+                <span data-i18n="pianoLabel">Mini-Piano Interactif — Cliquez une note :</span>
+                <div class="eq-bars" id="eq-bars" aria-hidden="true">
+                  <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                </div>
+              </div>
+              <div class="piano-keys" id="piano-keys">
+                <button type="button" class="pkey" data-freq="261.63">Do</button>
+                <button type="button" class="pkey" data-freq="293.66">Ré</button>
+                <button type="button" class="pkey" data-freq="329.63">Mi</button>
+                <button type="button" class="pkey" data-freq="349.23">Fa</button>
+                <button type="button" class="pkey" data-freq="392.00">Sol</button>
+                <button type="button" class="pkey" data-freq="440.00">La</button>
+                <button type="button" class="pkey" data-freq="493.88">Si</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-frame reveal">
+            <img src="assets/music.jpg" alt="Music Art Studio by Mozart piano guitare batterie" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="container">
+        <h2 class="sec-title reveal" data-i18n="modTitle">Modules Musique & Arts</h2>
+        <div class="mod-grid" id="mod-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <h2 class="sec-title reveal" data-i18n="bkTitle">Rendez-vous & Inscription</h2>
+        <div class="book-grid">
+          <form class="panel reveal" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sel-mod" data-i18n="lblMod">Module</label>
+                <select id="sel-mod"></select>
+              </div>
+              <div class="field">
+                <label for="sel-lvl" data-i18n="lblLvl">Profil</label>
+                <select id="sel-lvl">
+                  <option value="Enfant (5–11 ans)">Enfant (5–11 ans)</option>
+                  <option value="Ado (12–17 ans)">Ado (12–17 ans)</option>
+                  <option value="Adulte">Adulte</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cust-name" data-i18n="lblName">Nom complet *</label>
+                <input type="text" id="cust-name" placeholder="Ex: Adam Berrada" required />
+              </div>
+              <div class="field">
+                <label for="cust-phone" data-i18n="lblPhone">Téléphone / WhatsApp *</label>
+                <input type="tel" id="cust-phone" placeholder="+212 6..." required />
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel reveal">
+            <div class="q-row"><span data-i18n="sumMod">Module</span><strong id="q-mod">-</strong></div>
+            <div class="q-row"><span data-i18n="sumLvl">Profil</span><strong id="q-lvl">Enfant</strong></div>
+            <div class="q-total tabular"><span data-i18n="sumTotal">Mensualité estimée</span><span id="q-total">650 MAD</span></div>
+            <div class="form-error" id="form-error" data-i18n="errFill">Veuillez saisir votre nom et numéro WhatsApp.</div>
+            <button type="button" class="btn btn-primary" id="btn-wa" style="width:100%;" data-i18n="waBtn">Prendre RDV sur WhatsApp</button>
+            <div id="wa-ready-box">
+              <div data-i18n="waReadyText">Message prêt :</div>
+              <a id="wa-ready-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container panel reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+        <div>
+          <h3 style="font-size:1.45rem;">MUSIC'ART BY MOZART · @musicartstudio.bymozart</h3>
+          <p style="color:var(--muted);" data-i18n="city">Avenue Tantan, Résidence Anouar 9 RDC · Casablanca</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://www.google.com/maps/place/Music%E2%80%99Art+by+Mozart/@33.5990134,-7.7992495,12z/data=!4m10!1m2!2m1!1scours+de+musique!3m6!1s0xda7d378cfb7c2a5:0x4eb60dbd2723a8e6!8m2!3d33.5990134!4d-7.6468142!15sChBjb3VycyBkZSBtdXNpcXVlWhIiEGNvdXJzIGRlIG11c2lxdWWSAQxtdXNpY19zY2hvb2zgAQA!16s%2Fg%2F11rdncllfd?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Google Maps ↗</a>
+          <a href="https://www.instagram.com/musicartstudio.bymozart/" target="_blank" rel="noopener noreferrer" class="btn btn-sky">Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yr"></span> MUSIC'ART BY MOZART · Casablanca</span>
+      <span><a href="https://www.instagram.com/musicartstudio.bymozart/" target="_blank" rel="noopener noreferrer">@musicartstudio.bymozart</a></span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.15 4.2 4.3-1.12A10 10 0 1 0 12 2zm5.5 14.1c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.11.1-1.79-.12-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.3-.3.47-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.16 1.34z"/></svg>
+  </a>
+
+  <script>
+    // // confirm real WhatsApp & // confirm real prices
+    const C = {
+  "brand": "MUSIC'ART BY MOZART",
+  "wa": "212600000000",
+  "waDisplay": "+212 6 00 00 00 00",
+  "igHandle": "@musicartstudio.bymozart",
+  "igUrl": "https://www.instagram.com/musicartstudio.bymozart/",
+  "mapsUrl": "https://www.google.com/maps/place/Music%E2%80%99Art+by+Mozart/@33.5990134,-7.7992495,12z/data=!4m10!1m2!2m1!1scours+de+musique!3m6!1s0xda7d378cfb7c2a5:0x4eb60dbd2723a8e6!8m2!3d33.5990134!4d-7.6468142!15sChBjb3VycyBkZSBtdXNpcXVlWhIiEGNvdXJzIGRlIG11c2lxdWWSAQxtdXNpY19zY2hvb2zgAQA!16s%2Fg%2F11rdncllfd?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+  "modules": [
+    {
+      "id": "piano",
+      "price": 650,
+      "img": "assets/music.jpg",
+      "title": {
+        "fr": "Cours de Piano",
+        "en": "Piano Conservatory",
+        "ar": "دروس البيانو"
+      },
+      "age": {
+        "fr": "Enfants dès 5 ans · Ados · Adultes",
+        "en": "Ages 5+ · Teens · Adults",
+        "ar": "ابتداءً من 5 سنوات والكبار"
+      },
+      "desc": {
+        "fr": "Solfège vivant, posture, lecture de partitions et répertoire classique ou moderne sur piano acoustique.",
+        "en": "Foundational technique, sight-reading and modern or classical repertoire on acoustic piano.",
+        "ar": "تعلّم النوتات والعزف الكلاسيكي والحديث على البيانو خطوة بخطوة."
+      }
+    },
+    {
+      "id": "guitare",
+      "price": 600,
+      "img": "assets/music.jpg",
+      "title": {
+        "fr": "Guitare Acoustique & Électrique",
+        "en": "Guitar & Songwriting",
+        "ar": "الجيتار والأداء"
+      },
+      "age": {
+        "fr": "Tous âges · Débutant à avancé",
+        "en": "All ages · Beginner to pro",
+        "ar": "جميع المستويات"
+      },
+      "desc": {
+        "fr": "Accords, arpèges, rythme et jeu en groupe pour maîtriser rapidement vos morceaux favoris.",
+        "en": "Chords, fingerstyle rhythm and ensemble jams tailored to your favorite songs.",
+        "ar": "الإيقاعات والعزف الفردي والجماعي على الجيتار."
+      }
+    },
+    {
+      "id": "batterie",
+      "price": 650,
+      "img": "assets/music.jpg",
+      "title": {
+        "fr": "Batterie & Percussions",
+        "en": "Drums & Rhythm Lab",
+        "ar": "الطبول والإيقاع"
+      },
+      "age": {
+        "fr": "Individuel · Énergie & Tempo",
+        "en": "1:1 · Groove & Tempo",
+        "ar": "حصص فردية للإيقاع"
+      },
+      "desc": {
+        "fr": "Coordination des membres, groove et indépendance rythmique sur batterie Yamaha acoustique.",
+        "en": "Coordination, stick control and groove mastery on acoustic Yamaha drums.",
+        "ar": "تطوير التناسق الحركي والتمكن من الإيقاعات على آلة الدرامز."
+      }
+    },
+    {
+      "id": "poterie",
+      "price": 500,
+      "img": "assets/pottery.jpg",
+      "title": {
+        "fr": "Atelier de Poterie & Éveil",
+        "en": "Pottery & Youth Arts",
+        "ar": "ورشة الفخار والفنون"
+      },
+      "age": {
+        "fr": "Petits & Grands · Arts plastiques",
+        "en": "Kids & Adults · Crafts",
+        "ar": "للصغار والكبار"
+      },
+      "desc": {
+        "fr": "Façonnez la terre glaise au tour et explorez les arts visuels dans un espace lumineux et joyeux.",
+        "en": "Hands-on clay wheel throwing and visual creativity inside our yellow art studio.",
+        "ar": "صناعة وتشكيل الفخار في فضاء فني دافئ ومبهج."
+      }
+    }
+  ]
+};
+    const I18N = {
+      fr: { navMod:'Modules', navBook:'Inscription', navStudio:'Studio', ctaBook:'Prendre RDV', ctaExplore:'Les Modules', city:'Avenue Tantan, Résidence Anouar 9 RDC · Casablanca', heroTitle:'Trouve ta voix, réveille l’artiste en toi', heroSub:'Le studio artistique qui rassemble petits et grands autour du piano, de la guitare, de la batterie et des ateliers poterie à Casablanca.', pianoLabel:'Mini-Piano Interactif — Cliquez une note :', modTitle:'Modules Musique & Arts', bkTitle:'Rendez-vous & Inscription', lblMod:'Module', lblLvl:'Profil', lblName:'Nom complet *', lblPhone:'Téléphone / WhatsApp *', sumMod:'Module', sumLvl:'Profil', sumTotal:'Mensualité estimée', errFill:'Veuillez saisir votre nom et numéro WhatsApp.', waBtn:'Prendre RDV sur WhatsApp', waReadyText:'Message prêt :' },
+      en: { navMod:'Programs', navBook:'Join', navStudio:'Studio', ctaBook:'Book Visit', ctaExplore:'See Programs', city:'Avenue Tantan, Anouar 9 Ground Floor · Casablanca', heroTitle:'Find your voice inside Music’Art Studio', heroSub:'Artistic academy bringing kids and adults together around piano, guitar, drums and ceramics pottery in Casablanca.', pianoLabel:'Playable Mini Piano — Tap any key:', modTitle:'Music & Pottery Modules', bkTitle:'Schedule Your Trial Session', lblMod:'Program', lblLvl:'Age Group', lblName:'Full Name *', lblPhone:'Phone / WhatsApp *', sumMod:'Program', sumLvl:'Student', sumTotal:'Monthly Estimate', errFill:'Please enter your name and WhatsApp phone.', waBtn:'Book via WhatsApp', waReadyText:'Message ready:' },
+      ar: { navMod:'البرامج', navBook:'التسجيل', navStudio:'الأكاديمية', ctaBook:'احجز موعدك', ctaExplore:'اكتشف البرامج', city:'شارع طانطان، إقامة أنوار 9 · الدار البيضاء', heroTitle:'اكتشف صوتك وموهبتك الفنية معنا', heroSub:'أكاديمية فنية تجمع الصغار والكبار لتعلّم البيانو، الجيتار، الطبول وورش الفخار بالدار البيضاء.', pianoLabel:'بيانو تفاعلي — اضغط على أي نغمة:', modTitle:'برامج الموسيقى والفخار', bkTitle:'حجز موعد أو حصة تجريبية', lblMod:'البرنامج', lblLvl:'الفئة', lblName:'الاسم الكامل *', lblPhone:'الهاتف / واتساب *', sumMod:'البرنامج', sumLvl:'الفئة', sumTotal:'الاشتراك التقديري', errFill:'المرجو إدخال الاسم ورقم الواتساب.', waBtn:'تأكيد عبر واتساب', waReadyText:'الرسالة جاهزة:' }
+    };
+
+    let audioCtx = null;
+    function playNote(freq) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.56);
+        $('#eq-bars').classList.add('playing');
+        setTimeout(() => $('#eq-bars').classList.remove('playing'), 550);
+      } catch (e) {}
+    }
+
+    function renderDynamic() {
+      $('#mod-grid').innerHTML = C.modules.map(m =>
+        '<article class="mod-card reveal in">' +
+          '<img src="' + m.img + '" alt="' + m.title[lang] + '" />' +
+          '<div class="mod-body">' +
+            '<div class="mod-meta">' + m.age[lang] + '</div>' +
+            '<h3 class="mod-title syne">' + m.title[lang] + '</h3>' +
+            '<p class="mod-desc">' + m.desc[lang] + '</p>' +
+            '<div class="mod-foot">' +
+              '<span class="tabular" style="font-weight:800;">' + m.price + ' MAD / mois</span>' +
+              '<button type="button" class="btn btn-primary pick-mod" data-id="' + m.id + '" style="min-height:36px;padding:6px 14px;font-size:0.82rem;">' + (lang==='ar'?'اختيار':'Choisir') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      ).join('');
+      $$('.pick-mod').forEach(b => b.addEventListener('click', () => {
+        $('#sel-mod').value = b.dataset.id;
+        updateCalc();
+        $('#booking').scrollIntoView({ behavior: 'smooth' });
+      }));
+
+      const pm = $('#sel-mod').value || C.modules[0].id;
+      $('#sel-mod').innerHTML = C.modules.map(m => '<option value="' + m.id + '">' + m.title[lang] + ' (' + m.price + ' MAD)</option>').join('');
+      $('#sel-mod').value = pm;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const m = C.modules.find(x => x.id === $('#sel-mod').value) || C.modules[0];
+      $('#q-mod').textContent = m.title[lang];
+      $('#q-lvl').textContent = $('#sel-lvl').value;
+      $('#q-total').textContent = m.price + ' MAD';
+    }
+
+    function buildWaMessage(name, phone) {
+      const m = C.modules.find(x => x.id === $('#sel-mod').value) || C.modules[0];
+      return [
+        "Bonjour Music'Art Studio by Mozart !",
+        '• Module : ' + m.title.fr,
+        '• Profil : ' + $('#sel-lvl').value,
+        '• Contact : ' + name + ' | ' + phone
+      ].join('\n');
+    }
+
+    
+    let lang = 'fr';
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    function applyBaseLang(l) {
+      lang = l;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      const d = I18N[lang];
+      $$('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (d[k]) el.textContent = d[k];
+      });
+      renderDynamic();
+    }
+
+    function sendWhatsApp() {
+      const nameEl = $('#cust-name');
+      const phoneEl = $('#cust-phone');
+      const n = nameEl.value.trim();
+      const p = phoneEl.value.trim();
+      nameEl.classList.toggle('invalid', !n);
+      phoneEl.classList.toggle('invalid', !p);
+      if (!n || !p) {
+        $('#form-error').classList.add('visible');
+        return;
+      }
+      $('#form-error').classList.remove('visible');
+      const msg = buildWaMessage(n, p);
+      const url = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg);
+      $('#wa-ready-link').href = url;
+      $('#wa-ready-box').classList.add('visible');
+      const w = window.open(url, '_blank', 'noopener');
+      if (!w) $('#wa-ready-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    $('#yr').textContent = new Date().getFullYear();
+    if ($('#act-date')) $('#act-date').value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyBaseLang(b.dataset.lang)));
+    $('#mobile-menu-btn').addEventListener('click', () => $('#mobile-drawer').classList.toggle('open'));
+    $$('#mobile-drawer a').forEach(a => a.addEventListener('click', () => $('#mobile-drawer').classList.remove('open')));
+    $('#btn-wa').addEventListener('click', sendWhatsApp);
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.1 });
+    $$('.reveal').forEach(el => io.observe(el));
+
+    applyBaseLang('fr');
+    
+      $('#sel-mod').addEventListener('change', updateCalc);
+      $('#sel-lvl').addEventListener('change', updateCalc);
+      $$('.pkey').forEach(k => k.addEventListener('click', () => {
+        k.classList.add('hit');
+        setTimeout(() => k.classList.remove('hit'), 150);
+        playNote(Number(k.dataset.freq));
+      }));
+    
+  
+  </script>
+</body>
+</html>

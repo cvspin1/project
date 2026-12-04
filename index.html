@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Sites Activités Casablanca — Hub de Prévisualisation & Déploiement</title>
+  <meta name="description" content="Hub de prévisualisation des 5 sites web sur mesure pour studios et activités à Casablanca : Hello Park, Atelier Tinasse, Ritam Wellness, Yoga Fit Studio et Music'Art by Mozart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D0F14;
+      --surface: #151821;
+      --surface-2: #1C202B;
+      --ink: #F8FAFC;
+      --muted: #9CA3AF;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #F59E0B;
+      --accent-ink: #0B0D12;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Strict 3-Zone Top Bar */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13, 15, 20, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; min-height: 68px;
+    }
+    .brand-wordmark {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800; font-size: 1.08rem;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-links {
+      display: none; align-items: center; gap: 28px;
+    }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      white-space: nowrap; flex-shrink: 0;
+      transition: color 0.18s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 9px 18px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 0.88rem; border: 1px solid transparent;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--ink);
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 40px;
+      background-image:
+        radial-gradient(55% 45% at 80% 10%, rgba(245, 158, 11, 0.14), transparent 70%),
+        radial-gradient(40% 45% at 15% 85%, rgba(14, 165, 233, 0.10), transparent 70%);
+    }
+    .hero-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--line);
+    }
+    .hero-kicker {
+      font-size: 0.84rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 800; line-height: 1.08;
+      max-width: 19ch; margin-bottom: 12px;
+    }
+    .hero-desc {
+      color: var(--muted); font-size: 1rem; max-width: 58ch;
+    }
+
+    .summary-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px;
+    }
+    @media (min-width: 760px) { .summary-strip { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .stat-val {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.65rem; font-weight: 800; color: var(--accent); line-height: 1.1;
+    }
+    .stat-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sites Grid */
+    .section { padding: 48px 0; }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 28px;
+    }
+    .section-title { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 800; }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .filter-btn {
+      background: transparent; border: none; padding: 7px 14px; min-height: 36px;
+      border-radius: 8px; font-size: 0.84rem; font-weight: 700; color: var(--muted);
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: var(--accent-ink); }
+
+    .sites-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px;
+    }
+    .site-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+    }
+    .site-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.85);
+    }
+    .site-card.is-hidden { display: none; }
+
+    .card-thumb {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      background: var(--surface-2);
+    }
+    .card-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s var(--ease);
+    }
+    .site-card:hover .card-thumb img { transform: scale(1.05); }
+    .card-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(21, 24, 33, 0.92) 0%, transparent 60%);
+    }
+    .palette-bar {
+      position: absolute; bottom: 12px; left: 14px; right: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .swatches { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+    .folder-path {
+      font-size: 0.78rem; font-weight: 700; color: #F8FAFC;
+      background: rgba(13, 15, 20, 0.8); padding: 4px 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .card-body {
+      padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1;
+    }
+    .card-meta {
+      font-size: 0.8rem; font-weight: 600; color: var(--muted);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .card-meta strong { color: var(--accent); }
+    .card-title { font-size: 1.32rem; font-weight: 800; line-height: 1.2; }
+    .card-desc { font-size: 0.9rem; color: var(--muted); }
+    .card-specs {
+      margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted);
+    }
+    .card-specs strong { color: var(--ink); }
+    .wa-warn { color: #FBBF24; font-weight: 600; }
+    .wa-ok { color: #4ADE80; font-weight: 600; }
+
+    .card-actions {
+      display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px;
+    }
+    .card-actions .btn-primary { flex: 1; }
+
+    /* Guide Section */
+    .guide-grid {
+      display: grid; grid-template-columns: 1fr; gap: 20px;
+    }
+    @media (min-width: 860px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
+    .guide-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .guide-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem; font-weight: 800; color: var(--accent);
+    }
+    .guide-card h3 { font-size: 1.12rem; font-weight: 800; }
+    .guide-card p { font-size: 0.9rem; color: var(--muted); }
+    .code-line {
+      margin-top: 4px; padding: 10px 12px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem; color: #E2E8F0; overflow-x: auto;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line); padding: 26px 0 34px;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-wordmark">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="7" stroke="#F59E0B" stroke-width="2.2"/>
+          <path d="M9 14h10M14 9v10" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>CASABLANCA STUDIOS HUB</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#sites">Les 5 Sites</a>
+        <a href="#deploy">Déploiement Séparé</a>
+        <a href="#whatsapp">Infos WhatsApp</a>
+      </nav>
+
+      <a href="#sites" class="btn btn-primary">Voir les 5 sites</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <div>
+            <div class="hero-kicker">5 Sites Activités & Studios · Casablanca</div>
+            <h1 class="hero-title">Chaque client avec ses couleurs, sa typo et son animation</h1>
+            <p class="hero-desc">Chaque studio possède son propre dossier autonome dans <code>public/sites/&lt;nom&gt;/</code> avec ses propres images locales, bouton FR/EN/AR, fiche Google Maps et réservation WhatsApp directe.</p>
+          </div>
+          <a href="#deploy" class="btn btn-secondary">Comment mettre chaque site seul ↗</a>
+        </div>
+
+        <div class="summary-strip tabular">
+          <div class="stat-box">
+            <div class="stat-val">5</div>
+            <div class="stat-lbl">Sites sur mesure prêts</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">5</div>
+            <div class="stat-lbl">Directions artistiques & animations distinctes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">3</div>
+            <div class="stat-lbl">Langues intégrées (FR · EN · AR)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">100%</div>
+            <div class="stat-lbl">Dossiers autonomes prêts à héberger</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sites" style="padding-top:16px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="hero-kicker">Prévisualisation en direct</div>
+            <h2 class="section-title">Choisissez un studio pour tester son site</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filtrer par statut WhatsApp">
+            <button type="button" class="filter-btn active" data-filter="all">Tous (5)</button>
+            <button type="button" class="filter-btn" data-filter="verified">WhatsApp prêt (2)</button>
+            <button type="button" class="filter-btn" data-filter="todo">WhatsApp à compléter (3)</button>
+          </div>
+        </div>
+
+        <div class="sites-grid">
+          <!-- 1. Hello Park -->
+          <article class="site-card" data-wa="verified">
+            <div class="card-thumb">
+              <img src="sites/hello-park/assets/park.jpg" alt="Hello Park Casablanca" />
+              <div class="card-scrim"></div>
+              <div class="palette-bar">
+                <div class="swatches" title="Palette Hello Park">
+                  <span class="swatch" style="background:#FFFDF7;"></span>
+                  <span class="swatch" style="background:#1D4ED8;"></span>
+                  <span class="swatch" style="background:#F59E0B;"></span>
+                  <span class="swatch" style="background:#F43F5E;"></span>
+                </div>
+                <span class="folder-path">sites/hello-park/</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <strong>Parc & Anniversaires</strong>
+                <span aria-hidden="true">·</span>
+                <span>Marina Shopping, 1er Étage</span>
+              </div>
+              <h3 class="card-title">Hello Park Casablanca</h3>
+              <p class="card-desc">Univers lumineux carnaval, typographie <em>Fredoka</em>, animation ressort ludique avec explosion de confettis interactive, planning week-end et calculateur anniversaires.</p>
+              <div class="card-specs">
+                <div><strong>Instagram :</strong> <a href="https://www.instagram.com/hellopark.casablanca/" target="_blank" rel="noopener noreferrer">@hellopark.casablanca ↗</a></div>
+                <div><strong>Animation :</strong> Spring-Bounce + Confettis</div>
+                <div class="wa-ok">WhatsApp vérifié : +212 663-643111</div>
+              </div>
+              <div class="card-actions">
+                <a href="sites/hello-park/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ouvrir le site ↗</a>
+                <a href="https://www.google.com/maps/place/Hello+Park+Casablanca/@33.5941959,-7.9538307,11z/data=!4m10!1m2!2m1!1sles+activte+!3m6!1s0xda7d3ccfcf19443:0x7bd8917b3d2165ec!8m2!3d33.6064902!4d-7.6208311!15sCgxsZXMgYWN0aXZpdGVaDiIMbGVzIGFjdGl2aXRlkgEKdGhlbWVfcGFya5oBJENoZERTVWhOTUc5blMwVkpRMEZuU1VSdU9XUnFTM2RSUlJBQuABAPoBBAgAEDI!16s%2Fg%2F11t_rrmwjh?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Maps</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Atelier Tinasse -->
+          <article class="site-card" data-wa="todo">
+            <div class="card-thumb">
+              <img src="sites/atelier-tinasse/assets/atelier.jpg" alt="Atelier Tinasse Bourgogne" />
+              <div class="card-scrim"></div>
+              <div class="palette-bar">
+                <div class="swatches" title="Palette Atelier Tinasse">
+                  <span class="swatch" style="background:#FAF6EE;"></span>
+                  <span class="swatch" style="background:#0284C7;"></span>
+                  <span class="swatch" style="background:#C2410C;"></span>
+                </div>
+                <span class="folder-path">sites/atelier-tinasse/</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <strong>Poterie & Art-Thérapie</strong>
+                <span aria-hidden="true">·</span>
+                <span>Bourgogne, Casablanca</span>
+              </div>
+              <h3 class="card-title">Atelier Tinasse</h3>
+              <p class="card-desc">Esthétique lin artisanal & bleu zellige, serif éditorial <em>Cormorant Garamond</em>, rideau de révélation doux, double galerie et agenda week-end Poterie, Zellige & Tissage.</p>
+              <div class="card-specs">
+                <div><strong>Instagram :</strong> <a href="https://www.instagram.com/atelier_tinasse/" target="_blank" rel="noopener noreferrer">@atelier_tinasse ↗</a></div>
+                <div><strong>Animation :</strong> Silk-Curtain Clip Reveal</div>
+                <div class="wa-warn">WhatsApp masqué dans la bio — à modifier dans const C</div>
+              </div>
+              <div class="card-actions">
+                <a href="sites/atelier-tinasse/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ouvrir le site ↗</a>
+                <a href="https://www.google.com/maps/place/Atelier+tinasse/@33.6007062,-7.6385363,17z/data=!4m10!1m2!2m1!1sles+activit%C3%A9s+bourgogne!3m6!1s0xda7d300725e8245:0x69f0a19c3a00f2ed!8m2!3d33.6007062!4d-7.6337727!15sChhsZXMgYWN0aXZpdMOpcyBib3VyZ29nbmVaGiIYbGVzIGFjdGl2aXTDqXMgYm91cmdvZ25lkgEKYXJ0X3N0dWRpb5oBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQydEtUVTlHWkhOWFYzUklXbnBPY1dWVlJuaFdSbEoyVlZSV2NWUXdSUkFC4AEA-gEFCKkBEEk!16s%2Fg%2F11y50k55_d?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Maps</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Ritam Wellness -->
+          <article class="site-card" data-wa="todo">
+            <div class="card-thumb">
+              <img src="sites/ritam-wellness/assets/studio.jpg" alt="Ritam Wellness Pilates & Yoga" />
+              <div class="card-scrim"></div>
+              <div class="palette-bar">
+                <div class="swatches" title="Palette Ritam Wellness">
+                  <span class="swatch" style="background:#FBF9F6;"></span>
+                  <span class="swatch" style="background:#7E22CE;"></span>
+                  <span class="swatch" style="background:#D97706;"></span>
+                </div>
+                <span class="folder-path">sites/ritam-wellness/</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <strong>Pilates & Yoga Aérien</strong>
+                <span aria-hidden="true">·</span>
+                <span>Casablanca</span>
+              </div>
+              <h3 class="card-title">Ritam Wellness</h3>
+              <p class="card-desc">Ambiance sable chaud & prune lavande, typo organique <em>Fraunces</em>, sphère interactive de respiration guidée (cycle 4s inspiration / expiration) et planning hebdomadaire.</p>
+              <div class="card-specs">
+                <div><strong>Instagram :</strong> <a href="https://www.instagram.com/ritam_by_maryam/" target="_blank" rel="noopener noreferrer">@ritam_by_maryam ↗</a></div>
+                <div><strong>Animation :</strong> Respiration Guidée 4s + Glides doux</div>
+                <div class="wa-warn">WhatsApp masqué dans la bio — à modifier dans const C</div>
+              </div>
+              <div class="card-actions">
+                <a href="sites/ritam-wellness/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ouvrir le site ↗</a>
+                <a href="https://www.google.com/maps/place/Ritam+wellness+Pilates+%26+Yoga/@33.5904746,-7.6206086,15z/data=!4m10!1m2!2m1!1syouga+casablanca+!3m6!1s0xda7cd5017316337:0x86c0d68ce73ea485!8m2!3d33.5904746!4d-7.6015542!15sCg95b2dhIGNhc2FibGFuY2FaESIPeW9nYSBjYXNhYmxhbmNhkgELeW9nYV9zdHVkaW-aAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjFTU1dOclpFOVplbWQ1VFZoc05XRllVbk5rTUd4TVUydzRNVlJyUlJBQuABAPoBBAgcED0!16s%2Fg%2F11l6wyrz8s?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Maps</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Yoga Fit Studio -->
+          <article class="site-card" data-wa="verified">
+            <div class="card-thumb">
+              <img src="sites/yoga-fit-studio/assets/studio.jpg" alt="Yoga Fit Studio Casablanca" />
+              <div class="card-scrim"></div>
+              <div class="palette-bar">
+                <div class="swatches" title="Palette Yoga Fit Studio">
+                  <span class="swatch" style="background:#0A0A0C;"></span>
+                  <span class="swatch" style="background:#F97316;"></span>
+                  <span class="swatch" style="background:#F8FAFC;"></span>
+                </div>
+                <span class="folder-path">sites/yoga-fit-studio/</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <strong>Fitness & Yoga 100% Femmes</strong>
+                <span aria-hidden="true">·</span>
+                <span>Rue Abou Kacem El Kotbari</span>
+              </div>
+              <h3 class="card-title">Yoga Fit Studio</h3>
+              <p class="card-desc">Design sombre graphite & tangerine néon, display athlétique <em>Barlow Condensed</em>, halo lumineux miroir, jauges d’intensité TRX / Body Sculpt / HIIT et sélecteur de packs.</p>
+              <div class="card-specs">
+                <div><strong>Instagram :</strong> <a href="https://www.instagram.com/yoga_fit_studio/" target="_blank" rel="noopener noreferrer">@yoga_fit_studio ↗</a></div>
+                <div><strong>Animation :</strong> Halo Miroir + Snap Haute Énergie</div>
+                <div class="wa-ok">WhatsApp vérifié : +212 663-807763</div>
+              </div>
+              <div class="card-actions">
+                <a href="sites/yoga-fit-studio/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ouvrir le site ↗</a>
+                <a href="https://www.google.com/maps/place/Yoga+fit+studio/@33.5928434,-7.6602113,15z/data=!4m10!1m2!2m1!1syouga+casablanca+!3m6!1s0xda7d39f19b60c91:0x6c3ffb5ad5b9c637!8m2!3d33.5928434!4d-7.6411569!15sCg95b2dhIGNhc2FibGFuY2FaESIPeW9nYSBjYXNhYmxhbmNhkgELeW9nYV9zdHVkaW-aASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVUm9jWE16YWs5UkVBReABAPoBBAgAEDs!16s%2Fg%2F11nfmdxp9z?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Maps</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Music'Art by Mozart -->
+          <article class="site-card" data-wa="todo">
+            <div class="card-thumb">
+              <img src="sites/musicart-mozart/assets/music.jpg" alt="Music'Art by Mozart Casablanca" />
+              <div class="card-scrim"></div>
+              <div class="palette-bar">
+                <div class="swatches" title="Palette Music'Art by Mozart">
+                  <span class="swatch" style="background:#FFFDF5;"></span>
+                  <span class="swatch" style="background:#FACC15;"></span>
+                  <span class="swatch" style="background:#0EA5E9;"></span>
+                  <span class="swatch" style="background:#111317;"></span>
+                </div>
+                <span class="folder-path">sites/musicart-mozart/</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <strong>Musique & Arts Plastiques</strong>
+                <span aria-hidden="true">·</span>
+                <span>Av. Tantan, Rés. Anouar 9</span>
+              </div>
+              <h3 class="card-title">Music’Art by Mozart</h3>
+              <p class="card-desc">Style Bauhaus jaune canari & cyan avec bordures nettes, typo <em>Syne</em>, mini-piano interactif jouable (synthèse Web Audio Do–Si) et barres d’égaliseur animées.</p>
+              <div class="card-specs">
+                <div><strong>Instagram :</strong> <a href="https://www.instagram.com/musicartstudio.bymozart/" target="_blank" rel="noopener noreferrer">@musicartstudio.bymozart ↗</a></div>
+                <div><strong>Animation :</strong> Piano Jouable Web Audio + Égaliseur</div>
+                <div class="wa-warn">WhatsApp illisible sur le flyer — à modifier dans const C</div>
+              </div>
+              <div class="card-actions">
+                <a href="sites/musicart-mozart/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ouvrir le site ↗</a>
+                <a href="https://www.google.com/maps/place/Music%E2%80%99Art+by+Mozart/@33.5990134,-7.7992495,12z/data=!4m10!1m2!2m1!1scours+de+musique!3m6!1s0xda7d378cfb7c2a5:0x4eb60dbd2723a8e6!8m2!3d33.5990134!4d-7.6468142!15sChBjb3VycyBkZSBtdXNpcXVlWhIiEGNvdXJzIGRlIG11c2lxdWWSAQxtdXNpY19zY2hvb2zgAQA!16s%2Fg%2F11rdncllfd?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Maps</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deploy" style="border-top:1px solid var(--line);background:var(--surface);">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:24px;">
+          <div>
+            <div class="hero-kicker">Séparation & Mise en ligne</div>
+            <h2 class="section-title">Comment déployer chaque site indépendamment</h2>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-num">01</div>
+            <h3>Prenez uniquement le dossier du client</h3>
+            <p>Dans votre projet téléchargé, ouvrez <code>public/sites/</code>. Chaque client a son propre dossier autonome avec <code>index.html</code> et son dossier <code>assets/</code>.</p>
+            <div class="code-line">public/sites/hello-park/</div>
+          </div>
+
+          <div class="guide-card" id="whatsapp">
+            <div class="guide-num">02</div>
+            <h3>Complétez le WhatsApp si besoin</h3>
+            <p>Pour <strong>Atelier Tinasse</strong>, <strong>Ritam Wellness</strong> et <strong>Music’Art</strong>, ouvrez <code>index.html</code> et remplacez <code>212600000000</code> dans <code>const C</code> par le vrai numéro.</p>
+            <div class="code-line">wa: "2126XXXXXXXX"</div>
+          </div>
+
+          <div class="guide-card">
+            <div class="guide-num">03</div>
+            <h3>Glissez sur Netlify Drop ou GitHub</h3>
+            <p>Compressez ce sous-dossier en <code>.zip</code> ou glissez-le directement sur <strong>app.netlify.com/drop</strong> : chaque client obtient immédiatement son lien privé.</p>
+            <div class="code-line">index.html + assets/ → En ligne</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Casablanca Studios Hub — 5 sites autonomes prêts à déployer</span>
+      <span><code>public/sites/</code></span>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const siteCards = document.querySelectorAll('.site-card');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-filter');
+        siteCards.forEach((card) => {
+          const match = target === 'all' || card.getAttribute('data-wa') === target;
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

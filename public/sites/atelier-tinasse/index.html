@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER TINASSE — Poterie, Art-Thérapie & Workshops à Bourgogne Casablanca</title>
+  <meta name="description" content="Ateliers créatifs pour adultes et enfants à Bourgogne Casablanca : poterie, peinture zellige, art texturé, tissage et collage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFFFF;
+      --ink: #1F1A17;
+      --muted: #655B53;
+      --azure: #0284C7;
+      --ochre: #C2410C;
+      --line: rgba(31, 26, 23, 0.11);
+      --silk: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.65; overflow-x: hidden; }
+    html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: 'Cairo', sans-serif; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.015em; text-wrap: balance; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* 3-Zone Header */
+    .site-header { position: sticky; top: 0; z-index: 60; background: rgba(250, 246, 238, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 68px; }
+    .brand { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.4rem; letter-spacing: 0.04em; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+    .nav-links { display: none; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--muted); white-space: nowrap; position: relative; transition: color 0.2s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1.5px; background: var(--ochre); transform: scaleX(0); transform-origin: right; transition: transform 0.3s var(--silk); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 22px;
+      border-radius: 9px; font-weight: 600; font-size: 0.9rem; border: 1px solid transparent; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.3s var(--silk), background 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-primary { background: var(--ink); color: #FAF6EE; }
+    .btn-primary:hover { background: var(--ochre); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--azure); color: var(--azure); }
+
+    .header-cta { display: none; }
+    .mobile-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 9px; background: #FFFFFF; cursor: pointer; }
+    .mobile-drawer { display: none; flex-direction: column; gap: 8px; padding: 14px 24px 20px; background: #FFFFFF; border-top: 1px solid var(--line); }
+    .mobile-drawer.open { display: flex; }
+    @media (min-width: 900px) { .nav-links { display: flex; } .header-cta { display: inline-flex; } .mobile-btn { display: none; } }
+
+    /* Hero + Silk Wipe Photo Pair */
+    .hero { padding: 40px 0 74px; }
+    .hero-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 34px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .loc-txt { font-size: 0.86rem; color: var(--muted); font-weight: 500; }
+    .lang-bar { display: inline-flex; gap: 6px; }
+    .lang-btn { border: 1px solid var(--line); background: transparent; padding: 5px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: var(--muted); transition: all 0.2s ease; }
+    .lang-btn.active { background: var(--azure); border-color: var(--azure); color: #FFFFFF; }
+
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    @media (min-width: 940px) { .hero-split { grid-template-columns: 1fr 1.05fr; gap: 54px; } }
+    .hero-kicker { font-size: 0.84rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--azure); margin-bottom: 12px; }
+    .hero-title { font-size: clamp(2.45rem, 4.8vw, 4.1rem); line-height: 1.02; font-weight: 700; margin-bottom: 18px; }
+    .hero-title em { font-style: italic; color: var(--ochre); font-weight: 600; }
+    .hero-sub { font-size: 1.04rem; color: var(--muted); margin-bottom: 28px; max-width: 48ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Layered Gallery Frames with Silk Curtain Animation */
+    .gallery-duo { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: end; }
+    .art-frame {
+      overflow: hidden; border-radius: 14px; background: #EAE2D3;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 1s var(--silk), transform 0.6s var(--silk);
+    }
+    .art-frame.in { clip-path: inset(0 0 0 0); }
+    .art-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--silk); }
+    .art-frame:hover img { transform: scale(1.05); }
+    .frame-main { aspect-ratio: 4/3; }
+    .frame-side { aspect-ratio: 3/4; transform: translateY(-18px); }
+
+    /* Workshops Editorial Grid */
+    .section { padding: 68px 0; border-top: 1px solid var(--line); }
+    .sec-head { margin-bottom: 34px; }
+    .sec-title { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+    .ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 22px; }
+    .ws-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.45s var(--silk), box-shadow 0.45s var(--silk);
+    }
+    .ws-card:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgba(31,26,23,0.28); }
+    .ws-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform 0.7s var(--silk); }
+    .ws-card:hover img { transform: scale(1.04); }
+    .ws-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .ws-meta { font-size: 0.78rem; font-weight: 700; color: var(--azure); }
+    .ws-title { font-size: 1.38rem; line-height: 1.15; }
+    .ws-desc { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .ws-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); }
+    .ws-price { font-weight: 700; color: var(--ochre); font-size: 1.05rem; }
+
+    /* Weekend Agenda Grid */
+    .agenda-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .agenda-slot {
+      text-align: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+      cursor: pointer; transition: border-color 0.25s ease, transform 0.3s var(--silk);
+    }
+    .agenda-slot:hover, .agenda-slot.active { border-color: var(--azure); transform: translateY(-3px); }
+    .agenda-time { font-size: 0.8rem; font-weight: 700; color: var(--ochre); margin-bottom: 6px; }
+    .agenda-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; }
+
+    /* Booking */
+    .book-grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+    @media (min-width: 900px) { .book-grid { grid-template-columns: 1.2fr 0.8fr; align-items: start; } }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .field input, .field select { min-height: 44px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); }
+    .field input.invalid { border-color: #DC2626; }
+    .q-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.92rem; color: var(--muted); }
+    .q-total { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; font-size: 1.25rem; margin-bottom: 16px; }
+    .q-total span:last-child { color: var(--ochre); }
+    .form-error { display: none; color: #DC2626; font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+    .form-error.visible { display: block; }
+    #wa-ready-box { display: none; margin-top: 14px; padding: 12px; border-radius: 10px; background: #ECFDF5; border: 1px solid #86EFAC; font-size: 0.85rem; }
+    #wa-ready-box.visible { display: block; }
+    #wa-ready-link { display: inline-block; margin-top: 4px; color: #15803D; font-weight: 700; text-decoration: underline; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 28px 0 38px; font-size: 0.85rem; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .wa-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 55; width: 50px; height: 50px; border-radius: 14px;
+      background: #22C55E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px rgba(34,197,94,0.3); transition: transform 0.3s var(--silk);
+    }
+    .wa-fab:hover { transform: translateY(-3px); }
+    html[dir="rtl"] .wa-fab { right: auto; left: 18px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--silk), transform 0.7s var(--silk); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } .reveal, .art-frame { opacity: 1; transform: none; clip-path: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">ATELIER TINASSE</a>
+      <nav class="nav-links">
+        <a href="#workshops" data-i18n="navWs">Ateliers</a>
+        <a href="#agenda" data-i18n="navAg">Créneaux</a>
+        <a href="#booking" data-i18n="navBook">Réserver</a>
+        <a href="#contact" data-i18n="navContact">Studio</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="#booking" class="btn btn-primary header-cta" data-i18n="ctaBook">Réserver</a>
+        <button type="button" class="mobile-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#workshops" data-i18n="navWs">Ateliers</a>
+      <a href="#agenda" data-i18n="navAg">Créneaux</a>
+      <a href="#booking" data-i18n="navBook">Réserver</a>
+      <a href="#contact" data-i18n="navContact">Studio</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-toolbar">
+          <div class="loc-txt" data-i18n="city">Rue Ibn Jahbal · Bourgogne, Casablanca</div>
+          <div class="lang-bar">
+            <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+
+        <div class="hero-split">
+          <div class="reveal">
+            <div class="hero-kicker" data-i18n="kicker">Art-Thérapie · Adultes & Enfants</div>
+            <h1 class="hero-title" data-i18n="heroTitle">Pas besoin d’être <em>artiste</em> pour créer avec plaisir</h1>
+            <p class="hero-sub" data-i18n="heroSub">Aucune compétence artistique nécessaire. Ici, on explore l’argile, la peinture zellige, le collage et le tissage : l’important, c’est le processus et le bien-être.</p>
+            <div class="hero-ctas">
+              <a href="#booking" class="btn btn-primary" data-i18n="ctaBook">Réserver un atelier</a>
+              <a href="#workshops" class="btn btn-outline" data-i18n="ctaExplore">Découvrir nos créations</a>
+            </div>
+          </div>
+
+          <div class="gallery-duo">
+            <div class="art-frame frame-main reveal"><img src="assets/atelier.jpg" alt="Table de peinture zellige et art texturé" /></div>
+            <div class="art-frame frame-side reveal"><img src="assets/pottery.jpg" alt="Atelier poterie sur tour" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workshops">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2 class="sec-title" data-i18n="wsTitle">Nos ateliers créatifs</h2>
+        </div>
+        <div class="ws-grid" id="ws-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="agenda">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2 class="sec-title" data-i18n="agTitle">Créneaux du Week-End — Choisissez votre horaire</h2>
+        </div>
+        <div class="agenda-grid" id="agenda-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2 class="sec-title" data-i18n="bkTitle">Réservation & Matériel Fourni</h2>
+        </div>
+        <div class="book-grid">
+          <form class="panel reveal" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="sel-ws" data-i18n="lblWs">Atelier choisi</label>
+                <select id="sel-ws"></select>
+              </div>
+              <div class="field">
+                <label for="qty-pers" data-i18n="lblQty">Places</label>
+                <input type="number" id="qty-pers" min="1" max="15" value="1" />
+              </div>
+              <div class="field">
+                <label for="act-date" data-i18n="lblDate">Date</label>
+                <input type="date" id="act-date" />
+              </div>
+              <div class="field">
+                <label for="cust-name" data-i18n="lblName">Nom complet *</label>
+                <input type="text" id="cust-name" placeholder="Ex: Kenza Tazi" required />
+              </div>
+              <div class="field">
+                <label for="cust-phone" data-i18n="lblPhone">Téléphone / WhatsApp *</label>
+                <input type="tel" id="cust-phone" placeholder="+212 6..." required />
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel reveal">
+            <div class="q-row"><span data-i18n="sumWs">Atelier</span><strong id="q-name">-</strong></div>
+            <div class="q-row"><span data-i18n="sumSlot">Créneau</span><strong id="q-slot">Samedi 10h – 12h</strong></div>
+            <div class="q-row tabular"><span data-i18n="sumMat">Matériel</span><strong data-i18n="included">Inclus</strong></div>
+            <div class="q-total tabular"><span data-i18n="sumTotal">Total estimé</span><span id="q-total">250 MAD</span></div>
+            <div class="form-error" id="form-error" data-i18n="errFill">Veuillez saisir votre nom et numéro WhatsApp.</div>
+            <button type="button" class="btn btn-primary" id="btn-wa" style="width:100%;" data-i18n="waBtn">Réserver sur WhatsApp</button>
+            <div id="wa-ready-box">
+              <div data-i18n="waReadyText">Message prêt :</div>
+              <a id="wa-ready-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container panel reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+        <div>
+          <h3 style="font-size:1.65rem;">Atelier Tinasse · @atelier_tinasse</h3>
+          <p style="color:var(--muted);" data-i18n="city">Rue Ibn Jahbal · Bourgogne, Casablanca</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://www.google.com/maps/place/Atelier+tinasse/@33.6007062,-7.6385363,17z/data=!4m10!1m2!2m1!1sles+activit%C3%A9s+bourgogne!3m6!1s0xda7d300725e8245:0x69f0a19c3a00f2ed!8m2!3d33.6007062!4d-7.6337727!15sChhsZXMgYWN0aXZpdMOpcyBib3VyZ29nbmVaGiIYbGVzIGFjdGl2aXTDqXMgYm91cmdvZ25lkgEKYXJ0X3N0dWRpb5oBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQydEtUVTlHWkhOWFYzUklXbnBPY1dWVlJuaFdSbEoyVlZSV2NWUXdSUkFC4AEA-gEFCKkBEEk!16s%2Fg%2F11y50k55_d?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Google Maps ↗</a>
+          <a href="https://www.instagram.com/atelier_tinasse/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yr"></span> ATELIER TINASSE · Casablanca</span>
+      <span><a href="https://www.instagram.com/atelier_tinasse/" target="_blank" rel="noopener noreferrer">@atelier_tinasse</a></span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.15 4.2 4.3-1.12A10 10 0 1 0 12 2zm5.5 14.1c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.11.1-1.79-.12-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.3-.3.47-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.16 1.34z"/></svg>
+  </a>
+
+  <script>
+    // // confirm real WhatsApp & // confirm real prices
+    const C = {
+  "brand": "ATELIER TINASSE",
+  "wa": "212600000000",
+  "waDisplay": "+212 6 00 00 00 00",
+  "igHandle": "@atelier_tinasse",
+  "igUrl": "https://www.instagram.com/atelier_tinasse/",
+  "mapsUrl": "https://www.google.com/maps/place/Atelier+tinasse/@33.6007062,-7.6385363,17z/data=!4m10!1m2!2m1!1sles+activit%C3%A9s+bourgogne!3m6!1s0xda7d300725e8245:0x69f0a19c3a00f2ed!8m2!3d33.6007062!4d-7.6337727!15sChhsZXMgYWN0aXZpdMOpcyBib3VyZ29nbmVaGiIYbGVzIGFjdGl2aXTDqXMgYm91cmdvZ25lkgEKYXJ0X3N0dWRpb5oBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQydEtUVTlHWkhOWFYzUklXbnBPY1dWVlJuaFdSbEoyVlZSV2NWUXdSUkFC4AEA-gEFCKkBEEk!16s%2Fg%2F11y50k55_d?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+  "workshops": [
+    {
+      "id": "poterie",
+      "price": 250,
+      "img": "assets/pottery.jpg",
+      "dur": "2h00",
+      "title": {
+        "fr": "Atelier Poterie & Argile",
+        "en": "Pottery & Clay Shaping",
+        "ar": "ورشة الفخار والطين"
+      },
+      "desc": {
+        "fr": "Modelage et tournage d’objets en argile naturelle dans une atmosphère apaisante — repartez avec votre création.",
+        "en": "Sculpting and wheel throwing natural terracotta bowls in a peaceful guided session.",
+        "ar": "تشكيل وصناعة أواني الفخار الطبيعي خطوة بخطوة مع أخذ قطعتك الفنية."
+      }
+    },
+    {
+      "id": "zellige",
+      "price": 220,
+      "img": "assets/atelier.jpg",
+      "dur": "2h00",
+      "title": {
+        "fr": "Peinture Zellige & Miroir",
+        "en": "Moroccan Zellige & Mirror Painting",
+        "ar": "رسم الزليج والزخرفة على المرايا"
+      },
+      "desc": {
+        "fr": "Apprenez la géométrie du zellige marocain sur carreaux céramiques ou miroirs décoratifs au pinceau fin.",
+        "en": "Hand-paint intricate geometric zellige patterns onto ceramic coasters or decorative mirrors.",
+        "ar": "تعلّم رسم الزخارف الهندسية المغربية على الخزف والمرايا بألوان تقليدية."
+      }
+    },
+    {
+      "id": "texture",
+      "price": 260,
+      "img": "assets/atelier.jpg",
+      "dur": "2h30",
+      "title": {
+        "fr": "Art Texturé & Bas-Relief 3D",
+        "en": "Textured Plaster Relief Art",
+        "ar": "الفن البارز والملمس ثلاثي الأبعاد"
+      },
+      "desc": {
+        "fr": "Sculptez papillons, fleurs ou motifs minimalistes au couteau et enduit sur châssis entoilé.",
+        "en": "Create botanical and abstract plaster reliefs on canvas using palette knives.",
+        "ar": "نحت لوحات فنية بارزة بالجبس والسكين على القماش بتصاميم عصرية."
+      }
+    },
+    {
+      "id": "textile",
+      "price": 200,
+      "img": "assets/pottery.jpg",
+      "dur": "2h00",
+      "title": {
+        "fr": "Art-Thérapie, Tissage & Textile",
+        "en": "Art Therapy, Weaving & Textiles",
+        "ar": "العلاج بالفن، النسيج وتلوين القماش"
+      },
+      "desc": {
+        "fr": "Aucune compétence artistique requise : on explore la laine, le collage et la peinture sur tissu sans pression.",
+        "en": "Zero experience required: explore mindful textile weaving, collage and fabric painting.",
+        "ar": "لا يشترط أي خبرة مسبقة: استكشف النسيج والتلوين على القماش بكل استرخاء."
+      }
+    }
+  ]
+};
+    const SLOTS = [
+      { time: 'Samedi · 10h00 – 12h00', title: { fr: 'Poterie & Peinture Zellige', en: 'Pottery & Zellige Painting', ar: 'الفخار ورسم الزليج' } },
+      { time: 'Samedi · 15h00 – 17h00', title: { fr: 'Art Texturé & Bas-Relief', en: 'Textured Plaster Relief', ar: 'الفن البارز ثلاثي الأبعاد' } },
+      { time: 'Dimanche · 11h00 – 13h00', title: { fr: 'Atelier Famille & Enfants', en: 'Family & Kids Creative Morning', ar: 'صباح الإبداع للعائلة والأطفال' } },
+      { time: 'Dimanche · 15h00 – 17h00', title: { fr: 'Tissage, Textile & Bijoux', en: 'Weaving & Textile Session', ar: 'النسيج وصناعة الإكسسوارات' } }
+    ];
+    const I18N = {
+      fr: { navWs:'Ateliers', navAg:'Créneaux', navBook:'Réserver', navContact:'Studio', ctaBook:'Réserver', city:'Rue Ibn Jahbal · Bourgogne, Casablanca', kicker:'Art-Thérapie · Adultes & Enfants', heroTitle:'Pas besoin d’être artiste pour créer avec plaisir', heroSub:'Aucune compétence artistique nécessaire. Ici, on explore l’argile, la peinture zellige, le collage et le tissage : l’important, c’est le processus et le bien-être.', ctaExplore:'Découvrir nos créations', wsTitle:'Nos ateliers créatifs', agTitle:'Créneaux du Week-End — Choisissez votre horaire', bkTitle:'Réservation & Matériel Fourni', lblWs:'Atelier choisi', lblQty:'Places', lblDate:'Date', lblName:'Nom complet *', lblPhone:'Téléphone / WhatsApp *', sumWs:'Atelier', sumSlot:'Créneau', sumMat:'Matériel', included:'Inclus', sumTotal:'Total estimé', errFill:'Veuillez saisir votre nom et numéro WhatsApp.', waBtn:'Réserver sur WhatsApp', waReadyText:'Message prêt :' },
+      en: { navWs:'Workshops', navAg:'Schedule', navBook:'Book', navContact:'Studio', ctaBook:'Book Workshop', city:'Rue Ibn Jahbal · Bourgogne, Casablanca', kicker:'Art Therapy · Adults & Kids', heroTitle:'You do not need to be an artist to create freely', heroSub:'No prior art skills needed. Explore pottery, zellige painting, plaster texture and textile weaving without pressure.', ctaExplore:'Explore Workshops', wsTitle:'Signature Workshops', agTitle:'Weekend Slots — Pick Your Session', bkTitle:'Reserve Your Table', lblWs:'Workshop', lblQty:'Seats', lblDate:'Date', lblName:'Full Name *', lblPhone:'Phone / WhatsApp *', sumWs:'Workshop', sumSlot:'Time slot', sumMat:'Materials', included:'Included', sumTotal:'Estimated Total', errFill:'Please enter your name and WhatsApp phone.', waBtn:'Book on WhatsApp', waReadyText:'Message ready:' },
+      ar: { navWs:'الورشات', navAg:'الأوقات', navBook:'احجز الآن', navContact:'الاستوديو', ctaBook:'احجز ورشة', city:'زنقة ابن جهبل · بوركون، الدار البيضاء', kicker:'العلاج بالفن · للكبار والصغار', heroTitle:'لست بحاجة لأن تكون فناناً لتستمتع بالإبداع', heroSub:'لا يشترط أي مستوى مسبق: استكشف الفخار، رسم الزليج المغربي، الفن البارز والنسيج في جو مريح وممتع.', ctaExplore:'اكتشف الورشات', wsTitle:'ورشاتنا الإبداعية', agTitle:'مواعيد نهاية الأسبوع — اختر توقيتك', bkTitle:'الحجز مع جميع المستلزمات', lblWs:'الورشة المختارة', lblQty:'الأماكن', lblDate:'التاريخ', lblName:'الاسم الكامل *', lblPhone:'الهاتف / واتساب *', sumWs:'الورشة', sumSlot:'التوقيت', sumMat:'المستلزمات', included:'مشمولة', sumTotal:'المجموع التقديري', errFill:'المرجو إدخال الاسم ورقم الواتساب.', waBtn:'احجز عبر واتساب', waReadyText:'الرسالة جاهزة:' }
+    };
+
+    let selectedSlotIdx = 0;
+
+    function renderDynamic() {
+      $('#ws-grid').innerHTML = C.workshops.map(w =>
+        '<article class="ws-card reveal in">' +
+          '<img src="' + w.img + '" alt="' + w.title[lang] + '" />' +
+          '<div class="ws-body">' +
+            '<div class="ws-meta">' + w.dur + ' · ' + (lang==='ar'?'المستلزمات مشمولة':lang==='en'?'Supplies included':'Matériel fourni') + '</div>' +
+            '<h3 class="ws-title">' + w.title[lang] + '</h3>' +
+            '<p class="ws-desc">' + w.desc[lang] + '</p>' +
+            '<div class="ws-foot">' +
+              '<span class="ws-price tabular">' + w.price + ' MAD</span>' +
+              '<button type="button" class="btn btn-outline pick-ws" data-id="' + w.id + '" style="min-height:36px;padding:6px 14px;">' + (lang==='ar'?'اختيار':'Choisir') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      ).join('');
+      $$('.pick-ws').forEach(b => b.addEventListener('click', () => {
+        $('#sel-ws').value = b.dataset.id;
+        updateCalc();
+        $('#booking').scrollIntoView({ behavior: 'smooth' });
+      }));
+
+      $('#agenda-grid').innerHTML = SLOTS.map((s, i) =>
+        '<button type="button" class="agenda-slot' + (i===selectedSlotIdx?' active':'') + '" data-i="' + i + '">' +
+          '<div class="agenda-time">' + s.time + '</div>' +
+          '<div class="agenda-name">' + s.title[lang] + '</div>' +
+        '</button>'
+      ).join('');
+      $$('.agenda-slot').forEach(b => b.addEventListener('click', () => {
+        selectedSlotIdx = Number(b.dataset.i);
+        renderDynamic();
+      }));
+
+      const prev = $('#sel-ws').value || C.workshops[0].id;
+      $('#sel-ws').innerHTML = C.workshops.map(w => '<option value="' + w.id + '">' + w.title[lang] + ' (' + w.price + ' MAD)</option>').join('');
+      $('#sel-ws').value = prev;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const w = C.workshops.find(x => x.id === $('#sel-ws').value) || C.workshops[0];
+      const q = Math.max(1, Number($('#qty-pers').value) || 1);
+      $('#q-name').textContent = w.title[lang];
+      $('#q-slot').textContent = SLOTS[selectedSlotIdx].time;
+      $('#q-total').textContent = (w.price * q) + ' MAD';
+    }
+
+    function buildWaMessage(name, phone) {
+      const w = C.workshops.find(x => x.id === $('#sel-ws').value) || C.workshops[0];
+      const q = Math.max(1, Number($('#qty-pers').value) || 1);
+      return [
+        'Bonjour Atelier Tinasse ! Réservation workshop :',
+        '• Atelier : ' + w.title.fr,
+        '• Créneau : ' + SLOTS[selectedSlotIdx].time + ' (' + $('#act-date').value + ')',
+        '• Places : ' + q + ' (' + (w.price * q) + ' MAD)',
+        '• Participant : ' + name + ' | ' + phone
+      ].join('\n');
+    }
+
+    
+    let lang = 'fr';
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    function applyBaseLang(l) {
+      lang = l;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      const d = I18N[lang];
+      $$('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (d[k]) el.textContent = d[k];
+      });
+      renderDynamic();
+    }
+
+    function sendWhatsApp() {
+      const nameEl = $('#cust-name');
+      const phoneEl = $('#cust-phone');
+      const n = nameEl.value.trim();
+      const p = phoneEl.value.trim();
+      nameEl.classList.toggle('invalid', !n);
+      phoneEl.classList.toggle('invalid', !p);
+      if (!n || !p) {
+        $('#form-error').classList.add('visible');
+        return;
+      }
+      $('#form-error').classList.remove('visible');
+      const msg = buildWaMessage(n, p);
+      const url = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg);
+      $('#wa-ready-link').href = url;
+      $('#wa-ready-box').classList.add('visible');
+      const w = window.open(url, '_blank', 'noopener');
+      if (!w) $('#wa-ready-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    $('#yr').textContent = new Date().getFullYear();
+    if ($('#act-date')) $('#act-date').value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyBaseLang(b.dataset.lang)));
+    $('#mobile-menu-btn').addEventListener('click', () => $('#mobile-drawer').classList.toggle('open'));
+    $$('#mobile-drawer a').forEach(a => a.addEventListener('click', () => $('#mobile-drawer').classList.remove('open')));
+    $('#btn-wa').addEventListener('click', sendWhatsApp);
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.1 });
+    $$('.reveal').forEach(el => io.observe(el));
+
+    applyBaseLang('fr');
+    
+      $('#sel-ws').addEventListener('change', updateCalc);
+      $('#qty-pers').addEventListener('input', updateCalc);
+    
+  
+  </script>
+</body>
+</html>
